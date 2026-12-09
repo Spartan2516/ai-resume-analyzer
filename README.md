@@ -1,33 +1,42 @@
 # AI Resume Analyzer
 
-A Python project that compares a resume with a job description and calculates a match score using Natural Language Processing.
+A small Python NLP baseline that compares resume text against a job description using bag-of-words vectorization and cosine similarity.
 
-## Features
-- Calculates similarity between resume and job description
-- Uses NLP techniques for text comparison
-- Outputs a resume match score
+## How it works
 
-## Technologies
-- Python
-- scikit-learn
-- Natural Language Processing
+1. Convert both documents into word-frequency vectors using scikit-learn's CountVectorizer.
+2. Calculate cosine similarity between the vectors.
+3. Express the result as a percentage.
 
-## How to Run
+This is a lexical similarity score, not an ATS pass probability, hiring prediction or assessment of a person's qualifications. It does not understand semantic equivalence or extract information from PDF files.
 
-1. Clone the repository
-git clone https://github.com/Spartan2516/ai-resume-analyzer.git
+## Getting started
 
-2. Go to the project folder
-cd ai-resume-analyzer
+Requires Python 3.11 or a compatible Python version.
 
-3. Create virtual environment
-python3 -m venv venv
-
-4. Activate environment
-source venv/bin/activate
-
-5. Install dependencies
+```bash
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
-
-6. Run the program
 python resume_analyzer.py
+```
+
+On Windows, activate with `.venv\Scripts\activate`.
+
+Compare your own UTF-8 text files:
+
+```bash
+python resume_analyzer.py resume.txt job_description.txt
+```
+
+Run tests:
+
+```bash
+python -m unittest -v
+```
+
+The test suite covers identical documents, disjoint vocabulary, partial overlap, empty input and documents without recognizable words.
+
+## Next steps
+
+Explore TF-IDF weighting, semantic embeddings, skill extraction and evaluation on a consented or synthetic dataset. No resume text is transmitted to external services by this CLI.
